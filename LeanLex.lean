@@ -22,7 +22,7 @@
   Honesty model: partial truth is carried as a weaker constructor (a graded
   definition, a `.distributional` evidence tag), never dressed up as a stronger one.
 
-  Pure stdlib, Mathlib-free, Lean v4.29.1.
+  Pure stdlib, Mathlib-free, Lean v4.36.0.
 -/
 
 namespace LeanLex
