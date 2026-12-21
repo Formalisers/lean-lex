@@ -7,4 +7,4 @@ package «lean-lex» where
 
 @[default_target]
 lean_lib «LeanLex» where
-  roots := #[`LeanLex, `Pilot, `BlogTerms]
+  roots := #[`LeanLex, `Pilot, `BlogTerms, `LegalTerms]

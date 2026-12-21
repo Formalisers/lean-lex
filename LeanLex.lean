@@ -84,6 +84,9 @@ structure Entry where
   refs : List String := []
   /-- Human courtesy gloss. NEVER load-bearing. -/
   gloss : String := ""
+  /-- Where the meaning is declared: a citation (instrument and provision) or a document.
+      Required for the legal terms (`LegalTerms.lean`); empty for older entries. -/
+  source : String := ""
 deriving Repr, BEq, DecidableEq, Inhabited
 
 structure Dictionary where
