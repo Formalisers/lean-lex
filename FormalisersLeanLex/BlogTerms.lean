@@ -19,8 +19,8 @@
     liveness-property       never-breaks-a-rule-never-finishes
     negotiation-protocol    from-fixed-functions-to-negotiation-protocols
 -/
-import Formalisers.LeanLex
-import Formalisers.LeanLex.Pilot
+import FormalisersLeanLex
+import FormalisersLeanLex.Pilot
 
 namespace Formalisers.LeanLex.BlogTerms
 

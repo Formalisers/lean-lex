@@ -20,7 +20,7 @@
        the verifier REJECTS, and the no-contamination theorem: adding the
        distributional shadow changes nothing derivable.
 -/
-import Formalisers.LeanLex
+import FormalisersLeanLex
 
 namespace Formalisers.LeanLex
 

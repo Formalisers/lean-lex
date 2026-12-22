@@ -5,7 +5,7 @@
 
   1. DEFINITIONAL layer: dictionary metadata (entries, signifiers, definition
      kinds, cross-references) with decidable well-formedness invariants, plus
-     an object language (`Formalisers/LeanLex/Pilot.lean`) where the definitions themselves are Lean
+     an object language (`FormalisersLeanLex/Pilot.lean`) where the definitions themselves are Lean
      terms. Lean's kernel forbids circular definitions by construction, so the
      classical dictionary-circularity problem is structurally impossible here;
      the residue is an explicit, declared primitive basis (the Münchhausen
@@ -15,7 +15,7 @@
      analogies: a - b + c ≈ d) carried as data with evidence tag
      `.distributional` — the "rough semantic vectorial guideline" flag.
      The derivation machinery consumes ONLY `.proved` facts; the
-     no-contamination theorem (`Formalisers/LeanLex/Pilot.lean`) proves distributional facts cannot
+     no-contamination theorem (`FormalisersLeanLex/Pilot.lean`) proves distributional facts cannot
      leak into derived conclusions. Distributional conjectures are promoted
      only by the verifier: a single proved relation must map b↦a and c↦d.
 
@@ -85,7 +85,7 @@ structure Entry where
   /-- Human courtesy gloss. NEVER load-bearing. -/
   gloss : String := ""
   /-- Where the meaning is declared: a citation (instrument and provision) or a document.
-      Required for the legal terms (`Formalisers/LeanLex/LegalTerms.lean`); empty for older entries. -/
+      Required for the legal terms (`FormalisersLeanLex/LegalTerms.lean`); empty for older entries. -/
   source : String := ""
 deriving Repr, BEq, DecidableEq, Inhabited
 

@@ -9,7 +9,7 @@
   AI-drafted, not yet reviewed. Citations name the provision; the verbatim text is quoted, and
   checked against the official publication, in the lawlib items.
 -/
-import Formalisers.LeanLex
+import FormalisersLeanLex
 
 namespace Formalisers.LeanLex.LegalTerms
 
