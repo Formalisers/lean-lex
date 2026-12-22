@@ -9,9 +9,9 @@
   AI-drafted, not yet reviewed. Citations name the provision; the verbatim text is quoted, and
   checked against the official publication, in the lawlib items.
 -/
-import LeanLex
+import Formalisers.LeanLex
 
-namespace LeanLex.LegalTerms
+namespace Formalisers.LeanLex.LegalTerms
 
 private def en (f : String) : Signifier := { lang := "en", form := f }
 
@@ -113,4 +113,4 @@ theorem dict_ungrounded :
        "cause-of-action-accrual", "child-consent-age", "limitation-simple-contract",
        "breach-notification-window", "gdpr-fine-ceiling", "california-daily-overtime"] := by decide
 
-end LeanLex.LegalTerms
+end Formalisers.LeanLex.LegalTerms

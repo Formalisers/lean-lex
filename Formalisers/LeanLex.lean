@@ -5,7 +5,7 @@
 
   1. DEFINITIONAL layer: dictionary metadata (entries, signifiers, definition
      kinds, cross-references) with decidable well-formedness invariants, plus
-     an object language (Pilot.lean) where the definitions themselves are Lean
+     an object language (`Formalisers/LeanLex/Pilot.lean`) where the definitions themselves are Lean
      terms. Lean's kernel forbids circular definitions by construction, so the
      classical dictionary-circularity problem is structurally impossible here;
      the residue is an explicit, declared primitive basis (the Münchhausen
@@ -15,7 +15,7 @@
      analogies: a - b + c ≈ d) carried as data with evidence tag
      `.distributional` — the "rough semantic vectorial guideline" flag.
      The derivation machinery consumes ONLY `.proved` facts; the
-     no-contamination theorem (Pilot.lean) proves distributional facts cannot
+     no-contamination theorem (`Formalisers/LeanLex/Pilot.lean`) proves distributional facts cannot
      leak into derived conclusions. Distributional conjectures are promoted
      only by the verifier: a single proved relation must map b↦a and c↦d.
 
@@ -25,7 +25,7 @@
   Pure stdlib, Mathlib-free, Lean v4.36.0.
 -/
 
-namespace LeanLex
+namespace Formalisers.LeanLex
 
 /-! ## § 1  Definition kinds — how much of the meaning is formal. -/
 
@@ -85,7 +85,7 @@ structure Entry where
   /-- Human courtesy gloss. NEVER load-bearing. -/
   gloss : String := ""
   /-- Where the meaning is declared: a citation (instrument and provision) or a document.
-      Required for the legal terms (`LegalTerms.lean`); empty for older entries. -/
+      Required for the legal terms (`Formalisers/LeanLex/LegalTerms.lean`); empty for older entries. -/
   source : String := ""
 deriving Repr, BEq, DecidableEq, Inhabited
 
@@ -285,4 +285,4 @@ def Analogy.verified (an : Analogy) (es : List Edge) : Bool :=
       (provedEdges es).any fun e2 =>
         e2.rel == e1.rel && e2.src == an.c && e2.dst == an.d
 
-end LeanLex
+end Formalisers.LeanLex

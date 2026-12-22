@@ -20,9 +20,9 @@
        the verifier REJECTS, and the no-contamination theorem: adding the
        distributional shadow changes nothing derivable.
 -/
-import LeanLex
+import Formalisers.LeanLex
 
-namespace LeanLex
+namespace Formalisers.LeanLex
 
 /-! ## § A  Object language -/
 
@@ -111,7 +111,7 @@ end Object
 
 namespace Pilot
 
-open LeanLex
+open Formalisers.LeanLex
 
 private def en (f : String) : Signifier := { lang := "en", form := f, pretrainedChecked := true }
 private def es (f : String) : Signifier := { lang := "es", form := f, pretrainedChecked := true }
@@ -146,40 +146,40 @@ def dict : Dictionary := {
 
     -- Defined kinship fragment (full iff definitions, kernel-anchored)
     { id := "woman", signifiers := [en "woman", es "mujer", fr "femme", it "donna"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Woman",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Woman",
       refs := ["human", "female", "adult"],
       gloss := "human ∧ female ∧ adult (sex-referring sense; gender-referring sense is a distinct entry in a later round: formalisation splits senses rather than adjudicating them)" },
     { id := "man", signifiers := [en "man", es "hombre", fr "homme", it "uomo"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Man",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Man",
       refs := ["human", "male", "adult"], gloss := "human ∧ male ∧ adult" },
     { id := "girl", signifiers := [en "girl", es "niña"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Girl",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Girl",
       refs := ["human", "female", "adult"], gloss := "human ∧ female ∧ ¬adult" },
     { id := "mother", signifiers := [en "mother", es "madre", fr "mère", it "madre"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Mother",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Mother",
       refs := ["parent-of", "female"], gloss := "parent ∧ female" },
     { id := "father", signifiers := [en "father", es "padre"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Father",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Father",
       refs := ["parent-of", "male"], gloss := "parent ∧ male" },
     { id := "sibling", signifiers := [en "sibling", de "Geschwister"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Sibling",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Sibling",
       refs := ["entity", "parent-of"],
       gloss := "distinct entities sharing a parent; symmetry is a theorem" },
     { id := "grandparent", signifiers := [en "grandparent", es "abuelo/a"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Grandparent",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Grandparent",
       refs := ["parent-of"], gloss := "parentOf ∘ parentOf" },
     { id := "aunt", signifiers := [en "aunt", es "tía"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Aunt",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Aunt",
       refs := ["female", "sibling", "parent-of"],
       gloss := "female sibling of a parent" },
     { id := "cousin", signifiers := [en "cousin", es "primo/a", fr "cousin(e)"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Cousin",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Cousin",
       refs := ["parent-of", "sibling"],
       gloss := "children of siblings; symmetry is a theorem" },
 
     -- A programming-vocabulary entry, anchored to a Lean definition
     { id := "idempotent", signifiers := [en "idempotent"],
-      defKind := .iff, leanAnchor := "LeanLex.Object.Idempotent",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.Object.Idempotent",
       refs := [], gloss := "f ∘ f = f pointwise; safe to repeat" },
     { id := "game", signifiers := [en "game"],
       defKind := .prototype,
@@ -315,4 +315,4 @@ theorem napoleon_rejected : conj_napoleon.verified facts = false := by decide
 #print axioms napoleon_rejected
 
 end Pilot
-end LeanLex
+end Formalisers.LeanLex

@@ -19,10 +19,10 @@
     liveness-property       never-breaks-a-rule-never-finishes
     negotiation-protocol    from-fixed-functions-to-negotiation-protocols
 -/
-import LeanLex
-import Pilot
+import Formalisers.LeanLex
+import Formalisers.LeanLex.Pilot
 
-namespace LeanLex.BlogTerms
+namespace Formalisers.LeanLex.BlogTerms
 
 /-! ## Anchors -/
 
@@ -224,36 +224,36 @@ def dict : Dictionary := {
     { id := "check", signifiers := [en "check", en "predicate"], defKind := .primitive,
       gloss := "a Boolean function over inputs" },
     { id := "evidence-kind", signifiers := [en "evidence kind", en "proved / attested / judgement"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.EvidenceKind", refs := ["check"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.EvidenceKind", refs := ["check"],
       gloss := "every trace item is exactly one of proved, attested or judgement" },
     { id := "verifiable-trace", signifiers := [en "verifiable trace"], defKind := .prototype,
       refs := ["evidence-kind"],
       gloss := "evidence an autonomous system leaves about a decision; record, replay and certificate are distinct members" },
     { id := "vacuous-check", signifiers := [en "vacuous check", en "True in disguise"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.Vacuous", refs := ["check"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.Vacuous", refs := ["check"],
       gloss := "a check that accepts every input; a witnessed counter-model refutes it" },
     { id := "alignment-margin", signifiers := [en "alignment margin"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.alignmentMargin", refs := ["check"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.alignmentMargin", refs := ["check"],
       gloss := "consecutive perturbation levels from zero at which every property holds (discrete scale)" },
     { id := "warrant-narrowing", signifiers := [en "narrows", en "a summary is not a permission"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.Warrant.narrows",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.Warrant.narrows",
       refs := ["principal", "action", "tick"],
       gloss := "a summary may be acted on only if it narrows the authoritative grant" },
     { id := "staleness-window", signifiers := [en "staleness window"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.stalenessWindow", refs := ["tick"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.stalenessWindow", refs := ["tick"],
       gloss := "ticks on which a cached permission differs from the issuer's current answer" },
     { id := "delegation-chain", signifiers := [en "well-formed delegation chain"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.chainWellFormed",
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.chainWellFormed",
       refs := ["principal", "action"],
       gloss := "each child issued by its parent's holder, attenuating its grant, with less depth" },
     { id := "segregation-of-duties", signifiers := [en "segregation of duties", en "separation of duties"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.segregated", refs := ["principal"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.segregated", refs := ["principal"],
       gloss := "approvers pairwise distinct and none is the claimant" },
     { id := "liveness-property", signifiers := [en "liveness property"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.IsLiveness", refs := ["tick"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.IsLiveness", refs := ["tick"],
       gloss := "every finite prefix extends to a satisfying run; something good eventually happens" },
     { id := "negotiation-protocol", signifiers := [en "negotiation protocol"],
-      defKind := .iff, leanAnchor := "LeanLex.BlogTerms.NegotiationProtocol", refs := ["principal"],
+      defKind := .iff, leanAnchor := "Formalisers.LeanLex.BlogTerms.NegotiationProtocol", refs := ["principal"],
       gloss := "initial positions and rules, through bounded proposals, to agreement or fallback" }
   ]
 }
@@ -264,9 +264,9 @@ theorem dict_unambiguous : ambiguousSignifiers dict = [] := by decide
 
 /-- The new entries never duplicate a pilot concept id. -/
 theorem disjoint_from_pilot :
-    (dict.ids.all fun i => !(LeanLex.Pilot.dict.ids.contains i)) = true := by decide
+    (dict.ids.all fun i => !(Formalisers.LeanLex.Pilot.dict.ids.contains i)) = true := by decide
 
 /-- Honest census: 9 formal, 1 prototype, 4 primitives. -/
 theorem dict_census : census dict = (9, 1, 4) := by decide
 
-end LeanLex.BlogTerms
+end Formalisers.LeanLex.BlogTerms
